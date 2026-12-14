@@ -6,6 +6,7 @@ import { EditStaffModal } from '@/features/staff/components/EditStaffModal'
 import { StaffFormModal } from '@/features/staff/components/StaffFormModal'
 import { StaffListTable } from '@/features/staff/components/StaffListTable'
 import { useStaffs } from '@/features/staff/hooks/useStaffs'
+import { PageHeader } from '@/shared/components/layout/PageHeader'
 import type { StaffProfile } from '@/features/staff/types'
 
 export function AdminStaffsPage() {
@@ -16,8 +17,7 @@ export function AdminStaffsPage() {
 
   return (
     <div className="flex flex-col h-full">
-      <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-        <h1 className="text-gray-900">スタッフ管理</h1>
+      <PageHeader title="スタッフ管理">
         <Button
           className="bg-blue-500 hover:bg-blue-600"
           onClick={() => setIsModalOpen(true)}
@@ -25,7 +25,7 @@ export function AdminStaffsPage() {
           <Plus className="w-4 h-4 mr-1" />
           スタッフを追加
         </Button>
-      </header>
+      </PageHeader>
 
       <section className="flex-1 overflow-hidden p-6">
         <div className="h-full bg-white rounded-lg border border-gray-200 flex flex-col">

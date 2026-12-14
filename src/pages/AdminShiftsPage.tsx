@@ -1,10 +1,14 @@
 import { useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
+import { PeriodLabel } from '@/features/shift/components/PeriodLabel'
 import { ShiftEditModal } from '@/features/shift/components/ShiftEditModal'
 import { ShiftGrid } from '@/features/shift/components/ShiftGrid'
-import { TopBar } from '@/features/shift/components/TopBar'
 import { useShifts } from '@/features/shift/hooks/useShifts'
 import { usePeriodNavigation } from '@/features/shift/hooks/usePeriodNavigation'
 import { generateDateRange } from '@/features/shift/utils/generateDateRange'
+import { PageHeader } from '@/shared/components/layout/PageHeader'
 import type { DayOfWeek, SelectedCell, Staff } from '@/features/shift/types'
 
 const DUMMY_STAFF: Staff[] = [
@@ -35,14 +39,34 @@ export function AdminShiftsPage() {
 
   return (
     <div className="flex flex-col h-full">
-      <TopBar
-        period={period}
-        onPrev={goToPrev}
-        onNext={goToNext}
-        onToday={goToToday}
-        showBalanceBar={showBalanceBar}
-        onBalanceBarToggle={setShowBalanceBar}
-      />
+      <PageHeader
+        title="シフト管理"
+        center={
+          <div className="flex items-center gap-3">
+            <Button variant="outline" size="icon" onClick={goToPrev} aria-label="前の半月">
+              <ChevronLeft className="w-4 h-4" />
+            </Button>
+            <PeriodLabel period={period} />
+            <Button variant="outline" size="icon" onClick={goToNext} aria-label="次の半月">
+              <ChevronRight className="w-4 h-4" />
+            </Button>
+            <Button variant="outline" onClick={goToToday}>
+              今日
+            </Button>
+          </div>
+        }
+      >
+        <div className="flex items-center gap-2">
+          <Checkbox
+            id="balance-bar"
+            checked={showBalanceBar}
+            onCheckedChange={setShowBalanceBar}
+          />
+          <label htmlFor="balance-bar" className="text-sm text-gray-700 cursor-pointer">
+            人員バランスバー
+          </label>
+        </div>
+      </PageHeader>
 
       <div className="min-h-0 flex-1 overflow-auto">
         {isPending && <p className="text-center text-sm text-gray-500 py-8">読み込み中...</p>}
