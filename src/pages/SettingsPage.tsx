@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Settings as SettingsIcon } from 'lucide-react'
 import { PageHeader } from '@/shared/components/layout/PageHeader'
+import { BasicSettingsForm } from '@/features/settings/components/BasicSettingsForm'
 
 type SettingsTab = 'basic'
 
@@ -35,7 +36,7 @@ export function SettingsPage() {
         </div>
 
         <div className="flex-1 overflow-auto p-8">
-          {activeTab === 'basic' && <p>基本設定</p>}
+          {activeTab === 'basic' && <BasicSettingsForm />}
         </div>
       </div>
     </div>
