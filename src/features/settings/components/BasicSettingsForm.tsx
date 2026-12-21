@@ -1,9 +1,11 @@
+import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { toast } from 'sonner'
 import { useSettings } from '../hooks/useSettings'
 import { useUpdateSettings } from '../hooks/useUpdateSettings'
 import { settingsFormSchema, type SettingsFormValues } from '../schemas/settingsFormSchema'
@@ -56,8 +58,12 @@ function BasicSettingsFormFields({ defaultValues }: BasicSettingsFormFieldsProps
 export function BasicSettingsForm() {
   const { data, isPending, isError } = useSettings()
 
+  useEffect(() => {
+    if (isError && data) toast.error('設定の再取得に失敗しました')
+  }, [isError, data])
+
   if (isPending) return <p className="text-gray-500">読み込み中...</p>
-  if (isError) return <p className="text-red-600">設定の取得に失敗しました</p>
+  if (isError && !data) return <p className="text-red-600">設定の取得に失敗しました</p>
 
   return <BasicSettingsFormFields defaultValues={data} />
 }
