@@ -10,6 +10,7 @@ export const useUpdateSettings = () => {
 
   return useMutation({
     mutationFn: (values: Settings) => updateSettings(values),
+    // 再取得前に入力欄が有効になると、再取得後の値で入力中の内容が上書きされるため完了を待つ
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: settingsQueryKeys.all });
       toast.success('設定を更新しました');

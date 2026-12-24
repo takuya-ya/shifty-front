@@ -19,7 +19,7 @@ interface BasicSettingsFormFieldsProps {
 function BasicSettingsFormFields({ defaultValues }: BasicSettingsFormFieldsProps) {
   const { register, handleSubmit, formState: { errors } } = useForm<SettingsFormValues>({
     resolver: zodResolver(settingsFormSchema),
-    defaultValues,
+    values: defaultValues,
   })
   const { mutate: updateSettings, isPending } = useUpdateSettings()
 
